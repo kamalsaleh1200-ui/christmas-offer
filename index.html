@@ -3,81 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عروض الكريسماس ورأس السنة 2027</title>
+  <title>عروض الكريسماس ورأس السنة 2027 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #07130f;
+      --bg-grad: radial-gradient(circle at top, #123326 0%, #07130f 65%);
+      --card: rgba(14, 34, 27, 0.92);
+      --text: #f4f7f5;
+      --muted: #a7c0b6;
+      --accent: #e11d48;
+      --accent-2: #16a34a;
+      --gold: #f59e0b;
+      --border: rgba(245, 158, 11, 0.25);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #0d261b;
-      color: #f4f7f5;
-      padding: 20px;
+      font-family: "Cairo", Tahoma, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 14px;
     }
-    .box {
-      max-width: 600px;
+    .wrap {
+      max-width: 720px;
       margin: 0 auto;
-      background: #143828;
-      border: 1px solid #2b6349;
-      border-radius: 14px;
-      padding: 24px;
     }
-    h1 { margin-top: 0; font-size: 24px; color: #ffd166; }
-    .card {
-      background: #0d261b;
-      border-radius: 10px;
-      padding: 14px;
-      margin: 12px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
-    .pay {
-      background: #1b4332;
-      padding: 14px;
-      border-radius: 10px;
-      margin: 16px 0;
+    .hero {
       text-align: center;
+      margin-bottom: 22px;
     }
-    button, a.btn {
-      display: inline-block;
-      background: #25d366;
-      color: #081c12;
-      text-decoration: none;
-      font-weight: bold;
-      border: 0;
-      border-radius: 8px;
-      padding: 12px 18px;
-      cursor: pointer;
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #fbbf24;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
       font-size: 15px;
     }
-    button.copy { background: #ffd166; color: #1b1b1b; padding: 8px 14px; }
-    .wa-wrap { text-align: center; margin-top: 18px; }
+    .banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 22px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 22px 0 12px;
+      color: #f8fafc;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .step {
+      background: rgba(7, 19, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .num {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+      margin: 0 auto 8px;
+    }
+    .pay-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wallet {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .plans {
+      display: grid;
+      gap: 12px;
+    }
+    .plan {
+      background: rgba(7, 19, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-name { font-weight: 800; font-size: 17px; }
+    .plan-price { color: #fbbf24; font-weight: 800; font-size: 16px; }
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #111827; }
+    .btn-wa { background: #22c55e; color: #052e16; width: 100%; padding: 14px; font-size: 16px; margin-top: 18px; }
+    .btn-sub { background: var(--accent-2); color: #ffffff; }
+    .toast {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #86efac;
+      min-height: 20px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>🎄 عروض الكريسماس ورأس السنة 2027</h1>
-    <p>اختار باقتك، حوّل على فودافون كاش، وابعت تأكيدك على واتساب.</p>
+  <div class="wrap">
+    <div class="panel">
+      <div class="hero">
+        <h1>🎄 عروض الكريسماس ورأس السنة 2027</h1>
+        <p>باقات تعليمية مخفضة لفترة محدودة — حوّل وأكّد اشتراكك في ثوانٍ</p>
+      </div>
 
-    <div class="card">
-      <div><strong>أولى ثانوي</strong> — عرض الكريسماس</div>
-      <a class="btn" href="https://wa.me/201044803614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%D9%89%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%202027" target="_blank">اشتراك</a>
-    </div>
+      <div class="banner">
+        ✨ عروض الكريسماس: أولى 25 ج • تانية (كلو): باقة كاملة 🎁
+      </div>
 
-    <div class="card">
-      <div><strong>تانية (كلو)</strong> — باقة كاملة</div>
-      <a class="btn" href="https://wa.me/201044803614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D9%83%D9%84%D9%88%202027" target="_blank">اشتراك</a>
-    </div>
+      <div class="section-title">🚀 خطوات الاشتراك (3 خطوات)</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>انسخ رقم الكاش وحوّل قيمة الباقة</div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>اختار الباقة واكتب البيانات وارفَع السكرين</div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>دوس تأكيد التحويل وأرفق الصورة في الشات</div>
+        </div>
+      </div>
 
-    <div class="pay">
-      <div>فودافون كاش: <strong id="vf">01021922929</strong></div>
-      <br />
-      <button class="copy" onclick="navigator.clipboard.writeText('01021922929')">نسخ الرقم</button>
-    </div>
+      <div class="section-title">💳 رقم التحويل (فودافون كاش)</div>
+      <div class="pay-box">
+        <button class="btn btn-gold" onclick="copyNum()">نسخ الرقم</button>
+        <div class="wallet">01021922929</div>
+      </div>
+      <div id="toast" class="toast"></div>
 
-    <div class="wa-wrap">
-      <a class="btn" href="https://wa.me/201044803614" target="_blank">تواصل واتساب: 01044803614</a>
+      <div class="section-title">🎁 الباقات والمواد</div>
+      <div class="plans">
+        <div class="plan">
+          <div>
+            <div class="plan-name">أولى ثانوي — عرض الكريسماس</div>
+            <div class="plan-price">25 جنيه</div>
+          </div>
+          <a class="btn btn-sub" target="_blank" href="https://wa.me/201044803614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%D9%89%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A%202027%20(25%20%D8%AC%D9%86%D9%8A%D9%87)">اشتراك الآن</a>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-name">تانية (كلو) — باقة كاملة</div>
+            <div class="plan-price">عرض رأس السنة 2027</div>
+          </div>
+          <a class="btn btn-sub" target="_blank" href="https://wa.me/201044803614?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%A7%D9%86%D9%8A%D8%A9%20%D9%83%D9%84%D9%88%202027">اشتراك الآن</a>
+        </div>
+      </div>
+
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/201044803614">تواصل واتساب الإدارة: 01044803614</a>
     </div>
   </div>
+
+  <script>
+    function copyNum() {
+      navigator.clipboard.writeText("01021922929").then(() => {
+        document.getElementById("toast").textContent = "تم نسخ رقم فودافون كاش: 01021922929";
+      });
+    }
+  </script>
 </body>
 </html>
