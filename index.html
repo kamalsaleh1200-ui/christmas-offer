@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -6,429 +6,546 @@
   <title>عروض الكريسماس ورأس السنة 2027 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #050f0c;
-      --bg-mid: #0d261d;
-      --glass: rgba(12, 32, 25, 0.78);
-      --glass-border: rgba(251, 191, 36, 0.28);
-      --gold: #fbbf24;
-      --gold-2: #f59e0b;
-      --crimson: #e11d48;
-      --green: #22c55e;
-      --text: #f8fafc;
-      --muted: #b6cfc5;
+      --bg: #07130f;
+      --bg-grad: radial-gradient(circle at top, #123326 0%, #07130f 65%);
+      --card: rgba(14, 34, 27, 0.92);
+      --text: #f4f7f5;
+      --muted: #a7c0b6;
+      --accent: #e11d48;
+      --accent-2: #16a34a;
+      --gold: #f59e0b;
+      --border: rgba(245, 158, 11, 0.25);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    body.light {
+      --bg: #f6f9f7;
+      --bg-grad: radial-gradient(circle at top, #e7f3ec 0%, #f6f9f7 65%);
+      --card: rgba(255, 255, 255, 0.96);
+      --text: #0f241c;
+      --muted: #4b695e;
+      --accent: #be123c;
+      --accent-2: #15803d;
+      --gold: #d97706;
+      --border: rgba(190, 18, 60, 0.2);
+      --shadow: 0 14px 30px rgba(15, 36, 28, 0.12);
     }
 
-    * { box-sizing: border-box; }
-
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Cairo", Tahoma, sans-serif;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(225, 29, 72, 0.22), transparent 60%),
-        radial-gradient(900px 520px at 85% 0%, rgba(34, 197, 94, 0.18), transparent 60%),
-        linear-gradient(160deg, var(--bg-mid), var(--bg-dark) 65%);
+      padding: 18px 14px 96px;
       overflow-x: hidden;
     }
 
-    /* شريط علوي متحرك مستمر */
-    .ticker {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: linear-gradient(90deg, #9f1239, #b45309, #15803d, #9f1239);
-      background-size: 300% 100%;
-      animation: bgShift 10s linear infinite;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      overflow: hidden;
-      white-space: nowrap;
-    }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .flake { position: absolute; top: -10px; color: #fff; opacity: 0.55; animation: fall linear infinite; }
+    body.light .flake { color: #94a3b8; opacity: 0.45; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 
-    @keyframes bgShift {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
+    .wrap { max-width: 660px; margin: auto; position: relative; z-index: 1; }
 
-    .ticker-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 36px;
-      padding: 10px 0;
-      font-weight: 800;
-      font-size: 14px;
-      color: #fff;
-      animation: marquee 22s linear infinite;
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; background: var(--card); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 18px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
     }
-
-    .ticker:hover .ticker-track {
-      animation-play-state: paused;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid; place-items: center; font-size: 20px; color: #fff;
     }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 12px; font-family: inherit; font-weight: 700;
+      font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .container {
-      max-width: 820px;
-      margin: 28px auto 60px;
-      padding: 0 16px;
-    }
-
-    .hero-card {
-      position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 32px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
+    .icon-btn.wa { background: var(--accent-2); border-color: transparent; color: #fff; }
 
     .hero {
-      text-align: center;
-      margin-bottom: 24px;
+      text-align: center; padding: 22px 16px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(22, 163, 74, 0.22));
+      border: 1px solid var(--border); margin-bottom: 14px; box-shadow: var(--shadow);
     }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(26px, 4.5vw, 38px);
-      font-weight: 900;
-      background: linear-gradient(90deg, #fde68a, #fbbf24, #ffffff, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-tag {
+      display: inline-block; background: rgba(245, 158, 11, 0.18); color: var(--gold);
+      border: 1px solid var(--gold); padding: 4px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; margin-bottom: 8px;
     }
+    .hero h1 { margin: 6px 0; font-size: 23px; line-height: 1.4; }
+    .hero p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
+    .countdown {
+      display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 14px; font-size: 13px; font-weight: 700;
     }
+    body.light .countdown { background: rgba(255, 255, 255, 0.7); }
+    .countdown span { color: var(--gold); }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 22px 0;
+    .marquee {
+      overflow: hidden; white-space: nowrap; border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 0; margin-bottom: 14px; background: var(--card);
+      font-weight: 700; font-size: 14px; color: var(--gold);
     }
+    .marquee-track {
+      display: inline-flex; gap: 28px;
+      animation: moveRTL 22s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes moveRTL { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
 
+    .card {
+      background: var(--card); border-radius: 20px; padding: 18px;
+      margin-bottom: 14px; border: 1px solid var(--border); box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .card-title { font-size: 16px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
     .step {
-      background: rgba(5, 15, 12, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 16px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 12px; text-align: center; font-size: 13px;
     }
-
-    .step:hover {
-      transform: translateY(-3px);
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
+    body.light .step { background: rgba(15, 36, 28, 0.03); border-color: rgba(15, 36, 28, 0.1); }
     .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), var(--crimson));
-      color: #fff;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      margin-bottom: 10px;
+      width: 26px; height: 26px; border-radius: 999px; background: var(--gold);
+      color: #07130f; font-weight: 800; display: grid; place-items: center; margin: 0 auto 6px;
     }
 
-    .wallet-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(225, 29, 72, 0.12));
-      border: 1px dashed rgba(251, 191, 36, 0.65);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin: 18px 0 24px;
+    .cash-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(245, 158, 11, 0.1); border: 1px dashed var(--gold);
+      border-radius: 14px; padding: 12px 14px;
+    }
+    .cash-num { font-size: 20px; font-weight: 800; letter-spacing: 1px; direction: ltr; }
+
+    .item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; margin-bottom: 8px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03);
+      cursor: pointer; transition: 0.2s; gap: 10px;
+    }
+    body.light .item { border-color: rgba(15, 36, 28, 0.1); background: rgba(15, 36, 28, 0.02); }
+    .item:has(input:checked) { border-color: var(--accent); background: rgba(225, 29, 72, 0.14); }
+    .item.is-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+    .item:last-child { margin-bottom: 0; }
+    .item-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .price-badge { color: var(--gold); font-size: 16px; font-weight: 800; white-space: nowrap; }
+    .bundle-note { display: none; margin-top: 8px; color: var(--gold); font-size: 12.5px; font-weight: 700; }
+
+    .inputs { display: grid; gap: 10px; margin-top: 10px; }
+    input[type="tel"], input[type="text"], input[type="password"], input[type="file"] {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(0, 0, 0, 0.18);
+      color: var(--text); font-family: inherit; font-size: 15px; outline: none;
+    }
+    body.light input { background: #fff; }
+    input:focus { border-color: var(--gold); }
+
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-left: 48px; }
+    .toggle-pass {
+      position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: 0; color: var(--muted); cursor: pointer;
+      font-size: 16px; padding: 6px;
     }
 
-    .wallet-label { font-size: 13px; color: #fde68a; font-weight: 700; }
-    .wallet-num { font-size: 24px; font-weight: 900; letter-spacing: 0.8px; }
-
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+    .security-note {
+      font-size: 12px; color: var(--muted);
+      background: rgba(245, 158, 11, 0.08); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px;
     }
 
-    .plan {
-      position: relative;
-      background: rgba(6, 18, 14, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    .preview-box {
+      margin-top: 6px; display: none; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); padding: 8px;
     }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 10px; display: block; margin: auto; }
 
-    .plan:hover {
-      transform: translateY(-5px);
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    .total-box {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 14px 0; padding: 12px 14px; border-radius: 14px;
+      background: rgba(22, 163, 74, 0.12); border: 1px solid rgba(22, 163, 74, 0.35);
     }
+    .total-val { font-size: 22px; font-weight: 800; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 13px; }
 
-    .plan-tag {
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .plan h3 { margin: 8px 0 4px; font-size: 20px; font-weight: 900; }
-    .price { font-size: 24px; font-weight: 900; color: var(--gold); }
-    .plan ul {
-      margin: 0;
-      padding-right: 18px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
+    .actions { display: grid; gap: 8px; }
     .btn {
-      border: 0;
-      border-radius: 13px;
-      padding: 12px 18px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, filter 0.2s ease;
+      width: 100%; background: linear-gradient(135deg, var(--accent), #be123c);
+      color: #fff; border: 0; border-radius: 14px; padding: 14px 16px;
+      font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
     }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-gold { background: linear-gradient(135deg, #fde047, #f59e0b); color: #111827; }
-    .btn-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
-    .btn-wa {
-      width: 100%;
-      margin-top: 22px;
-      padding: 15px;
-      font-size: 16px;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn.secondary {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      box-shadow: none; font-size: 13.5px; padding: 10px 14px;
     }
+    .btn.copy { width: auto; background: var(--gold); color: #0b1412; padding: 9px 14px; font-size: 13px; box-shadow: none; }
 
-    .toast {
-      margin-top: -12px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: #86efac;
-      min-height: 20px;
-      text-align: center;
-      font-weight: 700;
+    .status-msg { margin-top: 10px; font-size: 13.5px; font-weight: 700; text-align: center; min-height: 20px; }
+
+    .float-wa {
+      position: fixed; bottom: 18px; left: 18px; background: var(--accent-2);
+      color: #fff; text-decoration: none; font-weight: 800; padding: 13px 18px;
+      border-radius: 999px; box-shadow: 0 12px 26px rgba(22, 163, 74, 0.4); z-index: 50;
     }
-
-    /* نافذة تأكيد الاشتراك */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #0c221a;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal h3 { margin: 0 0 6px; color: var(--gold); font-size: 20px; }
-    .modal p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-    .modal input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(5, 15, 12, 0.85);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-    .modal-actions { display: flex; gap: 10px; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; flex: 1; }
   </style>
 </head>
 <body>
+  <div class="snow" id="snowContainer"></div>
 
-  <!-- الشريط المتحرك -->
-  <div class="ticker" aria-label="إعلانات العروض">
-    <div class="ticker-track">
-      <span>🎄 عروض الكريسماس ورأس السنة 2027 بدأت الآن!</span>
-      <span>⚡ أولى ثانوي بـ 25 جنيه فقط</span>
-      <span>🎁 تانية (كلو) — باقة كاملة مخفضة</span>
-      <span>💳 فودافون كاش: 01021922929</span>
-      <span>📲 تأكيد فوري عبر واتساب: 01044803614</span>
-      <span>🎄 عروض الكريسماس ورأس السنة 2027 بدأت الآن!</span>
-      <span>⚡ أولى ثانوي بـ 25 جنيه فقط</span>
-      <span>🎁 تانية (كلو) — باقة كاملة مخفضة</span>
-      <span>💳 فودافون كاش: 01021922929</span>
-    </div>
-  </div>
-
-  <main class="container">
-    <section class="hero-card">
-      <div class="hero">
-        <div class="badge">✨ إصدار محدود • 2027</div>
-        <h1>عروض الكريسماس ورأس السنة</h1>
-        <p>تجربة اشتراك سريعة — حوّل على فودافون كاش وأكد باقتك خلال ثوانٍ</p>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="brand-badge">🎄</div>
+        <span>عروض الكريسماس 2027</span>
       </div>
+      <div class="top-actions">
+        <a id="topWaLink" class="icon-btn wa" target="_blank" rel="noopener">واتساب</a>
+        <button id="themeBtn" class="icon-btn" type="button">🌙 / ☀️</button>
+      </div>
+    </div>
 
+    <div class="hero">
+      <div class="hero-tag">✨ خصومات رأس السنة لفترة محدودة ✨</div>
+      <h1>اختار باقتك وفعّل اشتراكك فورًا</h1>
+      <p>حوّل على فودافون كاش، ارفع سكرين التحويل، وابعت تفاصيلك على واتساب</p>
+      <div class="countdown" id="countdown">⏳ جاري حساب الوقت المتبقي لعروض رأس السنة...</div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeText"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀 خطوات الاشتراك (3 خطوات)</div>
       <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <strong>انسخ رقم الكاش</strong>
-          <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">حوّل قيمة الباقة على 01021922929</div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <strong>اختار الباقة</strong>
-          <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">اكتب اسمك وجهّز سكرين التحويل</div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <strong>تأكيد واتساب</strong>
-          <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">أرسل الرسالة الجاهزة وأرفق الصورة</div>
-        </div>
-      </div>
-
-      <div class="wallet-box">
-        <div>
-          <div class="wallet-label">محفظة فودافون كاش الرسمية</div>
-          <div class="wallet-num">01021922929</div>
-        </div>
-        <button class="btn btn-gold" type="button" onclick="copyWallet()">نسخ الرقم</button>
-      </div>
-      <div id="toast" class="toast"></div>
-
-      <div class="plans">
-        <article class="plan">
-          <div>
-            <span class="plan-tag">الأكثر طلباً</span>
-            <h3>أولى ثانوي — عرض الكريسماس</h3>
-            <div class="price">25 جنيه</div>
-            <ul>
-              <li>مراجعة شاملة وتدريبات مركزة</li>
-              <li>تفعيل سريع بعد إرسال السكرين</li>
-              <li>متابعة مباشرة مع الإدارة</li>
-            </ul>
-          </div>
-          <button class="btn btn-green" type="button" onclick="openModal('أولى ثانوي — عرض الكريسماس (25 جنيه)')">اشتراك الآن</button>
-        </article>
-
-        <article class="plan">
-          <div>
-            <span class="plan-tag">باقة شاملة</span>
-            <h3>تانية (كلو) — باقة كاملة</h3>
-            <div class="price">عرض رأس السنة</div>
-            <ul>
-              <li>تغطية كاملة للمواد المحددة في الباقة</li>
-              <li>ملخصات وأسئلة متوقعة</li>
-              <li>دعم فني وتأكيد فوري</li>
-            </ul>
-          </div>
-          <button class="btn btn-green" type="button" onclick="openModal('تانية (كلو) — باقة كاملة 2027')">اشتراك الآن</button>
-        </article>
-      </div>
-
-      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201044803614">
-        تواصل مباشر واتساب الإدارة: 01044803614
-      </a>
-    </section>
-  </main>
-
-  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h3 id="modalTitle">تأكيد الاشتراك</h3>
-      <p id="modalPlanText"></p>
-      <input id="studentName" type="text" placeholder="اكتب اسمك الثلاثي" />
-      <input id="studentPhone" type="tel" placeholder="رقم الواتساب أو المحول منه (اختياري)" />
-      <div class="modal-actions">
-        <button class="btn btn-ghost" type="button" onclick="closeModal()">إلغاء</button>
-        <button class="btn btn-green" style="flex: 2;" type="button" onclick="sendWhatsApp()">إرسال على واتساب</button>
+        <div class="step"><div class="step-num">1</div>انسخ رقم الكاش وحوّل قيمة الباقة</div>
+        <div class="step"><div class="step-num">2</div>اختار الباقة واكتب البيانات وارفع السكرين</div>
+        <div class="step"><div class="step-num">3</div>دوس تأكيد التحويل وأرفق الصورة في الشات</div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-title">💳 رقم التحويل (فودافون كاش)</div>
+      <div class="cash-box">
+        <span class="cash-num" id="transferNum">01021922929</span>
+        <button id="copyBtn" class="btn copy" type="button">نسخ الرقم</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎁 الباقات والمواد</div>
+      <div id="plansList"></div>
+      <div class="bundle-note" id="bundleNote">
+        ✓ تم اختيار باقة «تانية كلو»، فتم تعطيل المواد الفردية تلقائيًا عشان متدفعش زيادة.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📩 تأكيد التحويل والبيانات</div>
+      <div class="muted">يتم تجهيز رسالة واتساب للرقم 01044803614 ومسح بياناتك من الصفحة فورًا.</div>
+
+      <div class="inputs">
+        <input id="senderPhone" type="tel" placeholder="الرقم اللي حوّلت منه (مثال: 010xxxxxxxx)" autocomplete="off" />
+        <input id="platformCode" type="text" placeholder="كود الحساب / الطالب" autocomplete="off" />
+        <div class="pass-wrap">
+          <input id="platformPass" type="password" placeholder="الباسورد" autocomplete="new-password" />
+          <button id="togglePass" class="toggle-pass" type="button" aria-label="إظهار أو إخفاء الباسورد">👁️</button>
+        </div>
+        <div class="security-note">🔒 تنويه: يُفضّل تغيير الباسورد بعد التفعيل إذا كنت تستخدمه في حسابات أخرى.</div>
+        <label class="muted" for="screenInput">📸 سكرين شوت التحويل (صورة أقل من 5 ميجا - مطلوب):</label>
+        <input id="screenInput" type="file" accept="image/*" />
+        <div class="preview-box" id="previewBox">
+          <img id="previewImg" alt="معاينة سكرين التحويل" />
+        </div>
+      </div>
+
+      <div class="total-box">
+        <div>
+          <div class="muted">الإجمالي المطلوب تحويله</div>
+          <div class="muted">يتم توليد كود طلب جديد عند الإرسال</div>
+        </div>
+        <div class="total-val" id="totalText">0 جنيه</div>
+      </div>
+
+      <div class="actions">
+        <button id="sendWaBtn" class="btn" type="button">
+          🎅 تأكيد التحويل وإرسال واتساب
+        </button>
+        <button id="copyOrderBtn" class="btn secondary" type="button">
+          📋 نسخ ملخص الطلب (احتياطي)
+        </button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
   </div>
+
+  <a id="floatWaLink" class="float-wa" target="_blank" rel="noopener">💬 واتساب</a>
 
   <script>
-    let selectedPlan = "";
+    const TRANSFER_NUMBER = "01021922929";
+    const WHATSAPP_PHONE = "201044803614";
+    const THEME_KEY = "xmas_2027_theme";
 
-    function copyWallet() {
-      navigator.clipboard.writeText("01021922929").then(() => {
-        document.getElementById("toast").textContent = "تم نسخ رقم فودافون كاش: 01021922929";
+    const PLANS = [
+      { id: "first", name: "أولى", price: 25, type: "single-1" },
+      { id: "second_all", name: "تانية (كلو: جافا سكريبت + بايثون + ثقافة مالية)", price: 75, type: "bundle" },
+      { id: "js", name: "جافا سكريبت", price: 25, type: "second-item" },
+      { id: "finance", name: "ثقافة مالية", price: 25, type: "second-item" },
+      { id: "python", name: "بايثون", price: 25, type: "second-item" },
+    ];
+
+    if (localStorage.getItem(THEME_KEY) === "light") {
+      document.body.classList.add("light");
+    }
+
+    const snow = document.getElementById("snowContainer");
+    for (let i = 0; i < 24; i++) {
+      const f = document.createElement("span");
+      f.className = "flake";
+      f.textContent = i % 3 === 0 ? "✦" : "❄";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = 10 + Math.random() * 14 + "px";
+      f.style.animationDuration = 7 + Math.random() * 10 + "s";
+      f.style.animationDelay = Math.random() * 6 + "s";
+      snow.appendChild(f);
+    }
+
+    const countdownEl = document.getElementById("countdown");
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        countdownEl.innerHTML = "🎉 سنة سعيدة 2027! العروض متاحة لفترة إضافية.";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      countdownEl.innerHTML = `⏳ باقي على رأس السنة: <span>${d}ي</span> : <span>${h}س</span> : <span>${m}د</span> : <span>${s}ث</span>`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const directWaUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent("مرحبًا، محتاج استفسر عن عروض الكريسماس.")}`;
+    document.getElementById("topWaLink").href = directWaUrl;
+    document.getElementById("floatWaLink").href = directWaUrl;
+    document.getElementById("transferNum").textContent = TRANSFER_NUMBER;
+
+    const marqueeBase = PLANS.map(p => `${p.name}: ${p.price} ج`).join("  ✨  ");
+    document.getElementById("marqueeText").innerHTML =
+      `<span>🎄 عروض الكريسماس: ${marqueeBase}</span><span>🎄 عروض الكريسماس: ${marqueeBase}</span>`;
+
+    const plansList = document.getElementById("plansList");
+    plansList.innerHTML = PLANS.map(p => `
+      <label class="item" data-id="${p.id}" data-type="${p.type}">
+        <span class="item-left">
+          <input type="checkbox" value="${p.id}" data-name="${p.name}" data-price="${p.price}" data-type="${p.type}" />
+          ${p.name}
+        </span>
+        <span class="price-badge">${p.price} جنيه</span>
+      </label>
+    `).join("");
+
+    const senderPhone = document.getElementById("senderPhone");
+    const platformCode = document.getElementById("platformCode");
+    const platformPass = document.getElementById("platformPass");
+    const screenInput = document.getElementById("screenInput");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const totalText = document.getElementById("totalText");
+    const bundleNote = document.getElementById("bundleNote");
+    const statusMsg = document.getElementById("statusMsg");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+
+    let screenFileName = "";
+    let currentPreviewUrl = "";
+
+    function clearPreviewUrl() {
+      if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = "";
+      }
+    }
+
+    document.getElementById("togglePass").addEventListener("click", () => {
+      const isPass = platformPass.type === "password";
+      platformPass.type = isPass ? "text" : "password";
+      document.getElementById("togglePass").textContent = isPass ? "🙈" : "👁️";
+    });
+
+    screenInput.addEventListener("change", () => {
+      const file = screenInput.files[0];
+      clearPreviewUrl();
+      if (!file) {
+        screenFileName = "";
+        previewBox.style.display = "none";
+        previewImg.src = "";
+        return;
+      }
+      if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = "ارفع صورة صالحة بحجم أقل من 5 ميجا.";
+        screenInput.value = "";
+        screenFileName = "";
+        previewBox.style.display = "none";
+        return;
+      }
+      statusMsg.textContent = "";
+      screenFileName = file.name;
+      currentPreviewUrl = URL.createObjectURL(file);
+      previewImg.src = currentPreviewUrl;
+      previewBox.style.display = "block";
+    });
+
+    function syncBundleAndTotal() {
+      const bundleInput = plansList.querySelector('input[data-type="bundle"]');
+      const secondItems = [...plansList.querySelectorAll('input[data-type="second-item"]')];
+      const bundleActive = bundleInput && bundleInput.checked;
+
+      secondItems.forEach(input => {
+        const label = input.closest(".item");
+        if (bundleActive) {
+          input.checked = false;
+          input.disabled = true;
+          label.classList.add("is-disabled");
+        } else {
+          input.disabled = false;
+          label.classList.remove("is-disabled");
+        }
       });
+
+      bundleNote.style.display = bundleActive ? "block" : "none";
+
+      const selected = [...plansList.querySelectorAll("input:checked")];
+      const total = selected.reduce((sum, el) => sum + Number(el.dataset.price), 0);
+      totalText.textContent = `${total} جنيه`;
     }
 
-    function openModal(planName) {
-      selectedPlan = planName;
-      document.getElementById("modalPlanText").textContent = "الباقة المختارة: " + planName;
-      document.getElementById("modal").classList.add("open");
+    function isValidPhone(val) {
+      const digits = val.replace(/\D/g, "");
+      return digits.length >= 10 && digits.length <= 15;
     }
 
-    function closeModal() {
-      document.getElementById("modal").classList.remove("open");
+    function buildMessage() {
+      const selected = [...plansList.querySelectorAll("input:checked")];
+      const phoneVal = senderPhone.value.trim();
+      const codeVal = platformCode.value.trim();
+      const passVal = platformPass.value;
+
+      if (!selected.length || !isValidPhone(phoneVal) || !codeVal || !passVal || !screenFileName) {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = "اختر باقة، واكتب رقم صحيح والكود والباسورد، وارفع سكرين التحويل.";
+        return null;
+      }
+
+      const orderCode = "NY-" + Math.floor(100000 + Math.random() * 900000);
+      const total = selected.reduce((sum, el) => sum + Number(el.dataset.price), 0);
+      const itemsText = selected.map(el => `- ${el.dataset.name} (${el.dataset.price} جنيه)`).join("\n");
+
+      return [
+        "🎄 طلب اشتراك جديد",
+        `كود الطلب: ${orderCode}`,
+        `الرقم المحوّل منه: ${phoneVal}`,
+        `الكود: ${codeVal}`,
+        `الباسورد: ${passVal}`,
+        `ملف السكرين: ${screenFileName} (سيتم إرفاقه في الشات)`,
+        "الباقات:",
+        itemsText,
+        `الإجمالي: ${total} جنيه`
+      ].join("\n");
     }
 
-    function sendWhatsApp() {
-      const name = document.getElementById("studentName").value.trim() || "طالب";
-      const phone = document.getElementById("studentPhone").value.trim();
-      const text =
-        `مرحباً، أنا ${name}\n` +
-        `أرغب في تأكيد اشتراكي في: ${selectedPlan}\n` +
-        `تم التحويل على فودافون كاش: 01021922929` +
-        (phone ? `\nرقمي: ${phone}` : "");
-      const url = `https://wa.me/201044803614?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank", "noopener");
-      closeModal();
+    function clearForm() {
+      senderPhone.value = "";
+      platformCode.value = "";
+      platformPass.value = "";
+      platformPass.type = "password";
+      document.getElementById("togglePass").textContent = "👁️";
+      screenInput.value = "";
+      screenFileName = "";
+      clearPreviewUrl();
+      previewBox.style.display = "none";
+      previewImg.src = "";
+      plansList.querySelectorAll("input").forEach(el => {
+        el.checked = false;
+        el.disabled = false;
+        el.closest(".item").classList.remove("is-disabled");
+      });
+      syncBundleAndTotal();
     }
+
+    async function copyTextSafe(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    sendWaBtn.addEventListener("click", () => {
+      const msg = buildMessage();
+      if (!msg) return;
+      sendWaBtn.disabled = true;
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      clearForm();
+      statusMsg.style.color = "#4ade80";
+      statusMsg.textContent = "تم فتح واتساب ومسح بياناتك من الموقع. أرفق سكرين التحويل في الشات.";
+      setTimeout(() => { sendWaBtn.disabled = false; }, 1200);
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const msg = buildMessage();
+      if (!msg) return;
+      const ok = await copyTextSafe(msg);
+      statusMsg.style.color = ok ? "#4ade80" : "#f87171";
+      statusMsg.textContent = ok ? "تم نسخ ملخص الطلب! افتح واتساب واعمل لصق." : "تعذر النسخ التلقائي، انسخ البيانات يدوياً.";
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const ok = await copyTextSafe(TRANSFER_NUMBER);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = ok ? "اتنسخ ✓" : "انسخ الرقم يدويًا";
+      if (!ok) {
+        statusMsg.style.color = "#f87171";
+        statusMsg.textContent = `انسخ الرقم يدوياً: ${TRANSFER_NUMBER}`;
+      }
+      setTimeout(() => (btn.textContent = "نسخ الرقم"), 1600);
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    });
+
+    plansList.addEventListener("change", syncBundleAndTotal);
+    syncBundleAndTotal();
   </script>
 </body>
 </html>
