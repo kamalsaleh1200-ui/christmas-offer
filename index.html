@@ -141,7 +141,7 @@
     .item:has(input:checked) { border-color: var(--accent); background: rgba(225, 29, 72, 0.14); }
     .item.is-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
     .item:last-child { margin-bottom: 0; }
-    .item-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .item-left { display: flex; align-items: center; gap: 10px; font-weight: 700; line-height: 1.5; }
     .price-badge { color: var(--gold); font-size: 16px; font-weight: 800; white-space: nowrap; }
     .bundle-note { display: none; margin-top: 8px; color: var(--gold); font-size: 12.5px; font-weight: 700; }
 
@@ -252,7 +252,7 @@
       <div class="card-title">🎁 الباقات والمواد</div>
       <div id="plansList"></div>
       <div class="bundle-note" id="bundleNote">
-        ✓ تم اختيار باقة «تانية كلو»، فتم تعطيل المواد الفردية تلقائيًا عشان متدفعش زيادة.
+        تم اختيار باقة «تانية كلو»، فتم تعطيل المواد الفردية تلقائيًا عشان متدفعش زيادة.
       </div>
     </div>
 
@@ -303,11 +303,11 @@
     const THEME_KEY = "xmas_2027_theme";
 
     const PLANS = [
-      { id: "first", name: "أولى", price: 25, type: "single-1" },
+      { id: "first", name: "أولى (JavaScript) — ثانوي، بكالوريا، فني، سياحة وفنادق", price: 25, type: "single-1" },
       { id: "second_all", name: "تانية (كلو: جافا سكريبت + بايثون + ثقافة مالية)", price: 75, type: "bundle" },
-      { id: "js", name: "جافا سكريبت", price: 25, type: "second-item" },
-      { id: "finance", name: "ثقافة مالية", price: 25, type: "second-item" },
-      { id: "python", name: "بايثون", price: 25, type: "second-item" },
+      { id: "js", name: "جافا سكريبت (تانية بكالوريا وثانوي)", price: 25, type: "second-item" },
+      { id: "finance", name: "ثقافة مالية (تانية بكالوريا وثانوي)", price: 25, type: "second-item" },
+      { id: "python", name: "بايثون (تانية بكالوريا وثانوي)", price: 25, type: "second-item" },
     ];
 
     if (localStorage.getItem(THEME_KEY) === "light") {
@@ -531,7 +531,7 @@
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const ok = await copyTextSafe(TRANSFER_NUMBER);
       const btn = document.getElementById("copyBtn");
-      btn.textContent = ok ? "اتنسخ ✓" : "انسخ الرقم يدويًا";
+      btn.textContent = ok ? "اتنسخ" : "انسخ الرقم يدويًا";
       if (!ok) {
         statusMsg.style.color = "#f87171";
         statusMsg.textContent = `انسخ الرقم يدوياً: ${TRANSFER_NUMBER}`;
